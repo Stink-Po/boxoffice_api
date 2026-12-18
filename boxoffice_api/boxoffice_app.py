@@ -122,7 +122,11 @@ class BoxOffice:
         :return: a list of dictionary's contains movie information
         """
         validator = Validator()
-        if validator.season_validate(year=year, season=season):
+        try:
+            valid = validator.season_validate(year=year, season=season)
+        except ValueError:
+            return None
+        if valid:
             season_url = f"https://www.boxofficemojo.com/season/{season.lower()}/{year}/?ref_=bo_sl_table_1"
             if self.check_results(url=season_url):
                 soap = self.check_results(url=season_url)

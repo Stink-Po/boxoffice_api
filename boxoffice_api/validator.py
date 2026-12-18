@@ -41,7 +41,7 @@ class Validator:
                 self.is_valued = True
                 return self.is_valued
 
-        except Validator as e:
+        except ValueError as e:
             self.is_valued = False
             print(f"Input type Error : {e}")
 
